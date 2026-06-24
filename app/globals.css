@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff1f7;
+  --surface: #ffffff;
+  --surface-soft: #ffe4f1;
+  --text-primary: #3f1d3d;
+  --text-secondary: #7a4b6f;
+  --accent: #d63384;
+  --accent-soft: #f9d6eb;
+  --border: #f1c8dd;
+  --radius: 24px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  padding: 24px 16px;
+}
+
+.home-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #ff9fcc 0%, #ff65a0 100%);
+  color: white;
+}
+
+.hero-text {
+  display: grid;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-panel h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.hero-panel p {
+  margin: 0;
+  max-width: 680px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-actions {
+  display: grid;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ff65a0;
+  color: white;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.26);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.service-section,
+.process-section,
+.contact-card {
+  background: #fff4fb;
+  border: 1px solid rgba(255, 149, 195, 0.35);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.service-section h2,
+.process-section h2,
+.contact-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.75rem;
+  color: #a01b66;
+}
+
+.service-section p,
+.process-section p,
+.contact-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.service-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 24px;
+  background: #ffe3f4;
+  border: 1px solid rgba(255, 148, 196, 0.55);
+}
+
+.service-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #ffd6ea;
+  font-size: 1.7rem;
+}
+
+.service-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #6c1a50;
+}
+
+.process-heading {
+  display: grid;
+  gap: 12px;
+}
+
+.process-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.process-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--surface-soft);
+  border: 1px solid rgba(209, 213, 219, 0.9);
+}
+
+.process-list span {
+  min-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffd6ea;
+  color: #9b1453;
+  font-weight: 700;
+}
+
+.process-list strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.contact-card {
+  display: grid;
+  gap: 22px;
+}
+
+.contact-actions {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding: 40px 32px;
+  }
+
+  .hero-panel {
+    padding: 40px;
+  }
+
+  .hero-actions {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-list {
+    gap: 20px;
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page {
+    gap: 36px;
+  }
+
+  .hero-panel {
+    gap: 32px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
